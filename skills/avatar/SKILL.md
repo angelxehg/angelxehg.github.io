@@ -149,7 +149,7 @@ One non-obvious constraint: **librsvg collapses whitespace inside `<tspan>`, and
 renders as `$Backend`. Use an explicit `dx` offset instead:
 
 ```
-<tspan fill="#34d399">$</tspan><tspan dx="14" fill="#9ca3af">Backend Developer</tspan>
+<tspan fill="#34d399">$</tspan><tspan dx="14" fill="#9ca3af">Full-stack developer with DevOps skills</tspan>
 ```
 
 Text is rendered with a `Menlo, Monaco, 'DejaVu Sans Mono', monospace` stack to match the

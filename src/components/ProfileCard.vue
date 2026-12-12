@@ -54,7 +54,7 @@
               </h1>
               <p class="text-sm text-gray-500 dark:text-gray-400">
                 <span class="text-emerald-600 dark:text-emerald-400">$</span>
-                Backend Developer — Python · APIs · Cloud
+                Full-stack developer with DevOps skills — Python · APIs · Cloud
               </p>
               <!--
                 A real navbar, so /blog is reachable without reading the
@@ -145,7 +145,7 @@
               <div
                 v-for="r in resources"
                 :key="r.id"
-                class="rounded-lg border border-gray-200 dark:border-gray-800 p-3 transition-all duration-200"
+                class="rounded-lg border border-gray-200 dark:border-gray-800 p-3 transition-all duration-200 sm:odd:last:col-span-2"
                 :class="tileReady(r) ? 'opacity-100' : 'opacity-40 grayscale'"
               >
                 <div class="flex items-center gap-1.5 text-[11px]">
