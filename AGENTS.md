@@ -19,7 +19,7 @@ npm run preview    # serve the production build locally
 
 ## Node version
 
-Node 24.18.0 (current LTS) is pinned in **two** places that must be bumped together:
+Node 26.15.0 (current LTS) is pinned in **two** places that must be bumped together:
 
 - `package.json` → `volta.node` — what Volta installs and activates locally
 - `.node-version` — what Netlify and the GitHub Actions workflow (`node-version-file`) read
