@@ -60,7 +60,7 @@ const layers: LayerSource[] = [
   { instruction: 'LABEL', args: 'langs="--lang=es-MX:native --lang=en:professional"', ms: 24 },
   {
     instruction: 'RUN',
-    args: 'uv pip install --python=3.13 django fastapi celery taskiq',
+    args: 'uv pip install --python=3.15 django fastapi celery taskiq',
     provides: ['compute/backend', 'queue/workers'],
     ms: 380,
   },
