@@ -17,7 +17,7 @@
       <span v-if="buildInfo.astroVersion">astro {{ buildInfo.astroVersion }}</span>
     </p>
     <p class="mt-2 text-gray-500 dark:text-gray-400">
-      &copy; {{ new Date().getFullYear() }} Angel Hurtado
+      &copy; 2021-2027 Angel Hurtado
     </p>
   </footer>
 </template>
