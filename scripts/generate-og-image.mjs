@@ -60,7 +60,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${
   <text x="${avatarX + avatarSize + 56}" y="390" font-family="${mono}" font-size="68"
         font-weight="bold" fill="${color.heading}">Angel Hurtado</text>
   <text x="${avatarX + avatarSize + 56}" y="446" font-family="${mono}" font-size="27">
-    <tspan fill="${color.accent}">$</tspan><tspan dx="14" fill="${color.muted}">Backend Developer</tspan>
+    <tspan fill="${color.accent}">$</tspan><tspan dx="14" fill="${color.muted}">Full-stack developer with DevOps skills</tspan>
   </text>
   <text x="${avatarX + avatarSize + 56}" y="492" font-family="${mono}" font-size="27"
         fill="${color.muted}">Python · APIs · Cloud</text>

@@ -40,10 +40,11 @@ type LayerSource = Omit<Layer, 'digest'>;
 // "deploying" is deliberately honest: infra/AWS is a strong interest, not a
 // claim of production mastery — so it reads amber, not green.
 const resources: Resource[] = [
-  { id: 'compute/backend', title: 'Backend', items: ['Python', 'Django', 'FastAPI'], status: 'operational' },
+  { id: 'compute/backend', title: 'Backend', items: ['Python', 'Django', 'Flask', 'FastAPI'], status: 'operational' },
   { id: 'queue/workers', title: 'Workers', items: ['Celery', 'TaskIQ'], status: 'operational' },
   { id: 'iac/infrastructure', title: 'Infrastructure', items: ['AWS', 'IaC', 'Linux', 'Docker'], status: 'deploying' },
   { id: 'edge/frontend', title: 'Frontend', items: ['Astro', 'Tailwind', 'Vue'], status: 'operational' },
+  { id: 'runtime/node', title: 'Node', items: ['Node.js', 'npm', 'Vite'], status: 'operational' },
 ];
 
 // Durations are authored, not measured — they pace the sequence so it reads
@@ -56,13 +57,23 @@ const resources: Resource[] = [
 // `--flag` token, including inside quotes and comments.
 const layers: LayerSource[] = [
   { instruction: 'FROM', args: 'mexico:latest', ms: 200 },
-  { instruction: 'LABEL', args: 'role="Backend Developer"', ms: 24 },
+  { instruction: 'LABEL', args: 'role="Full-stack developer with DevOps skills"', ms: 24 },
   { instruction: 'LABEL', args: 'langs="--lang=es-MX:native --lang=en:professional"', ms: 24 },
   {
     instruction: 'RUN',
-    args: 'uv pip install --python=3.15 django fastapi celery taskiq',
+    args: 'uv pip install --python=3.15 django flask fastapi celery taskiq',
     provides: ['compute/backend', 'queue/workers'],
     ms: 380,
+  },
+  // Node copied into the Python image rather than used as the base: it runs
+  // alongside Django/Flask (Vue front ends, Vite asset builds), not as its own
+  // service.
+  {
+    instruction: 'COPY',
+    args: '--from=node:26 /usr/local /usr/local',
+    comment: '# --vue --vite',
+    provides: ['runtime/node'],
+    ms: 90,
   },
   {
     instruction: 'ENV',
